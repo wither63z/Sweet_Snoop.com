@@ -11,6 +11,7 @@
    oscura, conservan el dorado original. */
 .section-title .text-primary,
 h5 .text-primary,
+.h5 .text-primary,
 .fa.text-primary,
 .fab.text-primary,
 .far.text-primary {
@@ -27,17 +28,54 @@ h5 .text-primary,
 }
 
 /* Enlaces de texto sobre fondo claro (p. ej. Instagram en Contáctanos):
-   el dorado de la plantilla daba 2.24:1. */
+   el dorado de la plantilla daba 2.24:1. Subrayados para que no dependan
+   solo del color dentro de un párrafo. */
 .container p a {
     color: #9f6624;
+    text-decoration: underline;
 }
 
-/* Foco visible al navegar con teclado. */
+/* Foco visible al navegar con teclado. Doble anillo (oscuro por fuera,
+   blanco por dentro) para que se vea igual sobre la barra malva, sobre el
+   crema y sobre el pie oscuro. */
 a:focus-visible,
 button:focus-visible,
 .btn:focus-visible {
-    outline: 3px solid #986576;
+    outline: 3px solid #3b1f2b;
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px #ffffff;
+}
+
+/* Enlace "Saltar al contenido": oculto hasta que recibe el foco. */
+.skip-link:focus {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 1100;
+    padding: .5rem 1rem;
+    background: #ffffff;
+    color: #3b1f2b;
+    font-weight: 700;
+    border-radius: 6px;
+}
+
+/* Botón "Pedir" de cada producto del catálogo: blanco sobre #d4335a
+   (4.75:1) y al menos 36 px de alto para tocarlo cómodo en el móvil. */
+.btn-pedir {
+    display: inline-block;
+    min-height: 36px;
+    padding: .375rem 1rem;
+    border-radius: 18px;
+    background: #d4335a;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+.btn-pedir:hover,
+.btn-pedir:focus {
+    background: #a8213f;
+    color: #ffffff;
 }
 
 /* Móvil: "Bienvenido a Sweet-Snoop" no cabía en una línea a 375 px
@@ -48,7 +86,19 @@ button:focus-visible,
         white-space: normal;
         max-width: calc(100% - 70px);
     }
-    .navbar-brand h1 {
+    .navbar-brand h1,
+    .navbar-brand .h1 {
         font-size: 1.75rem;
+    }
+    /* "Página oficial" ocupaba todo el ancho y quedaba bajo las flechas. */
+    .carousel-caption .display-1 {
+        font-size: 3rem;
+    }
+    .carousel-caption {
+        padding-left: 2.5rem;
+        padding-right: 2.5rem;
+    }
+    .carousel-caption .h2 {
+        font-size: 1.05rem;
     }
 }
