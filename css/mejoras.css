@@ -1,0 +1,54 @@
+/*
+ * Sweet-Snoop: ajustes de la auditoría de diciembre de 2026.
+ * Mantiene la paleta rosa/malva; solo oscurece lo justo los textos que no
+ * llegaban al contraste mínimo de WCAG AA y arregla el menú en móvil.
+ * Para deshacerlo basta con quitar <link href="css/mejoras.css"> de cada página.
+ */
+
+/* Etiquetas de sección ("Sobre nosotros", "Contáctanos"...) y sus iconos:
+   el dorado de la plantilla (#DA9F5B) sobre crema (#FFFBF2) daba 2.24:1.
+   Mismo tono, más oscuro: 4.62:1. Los subtítulos del carrusel, sobre foto
+   oscura, conservan el dorado original. */
+.section-title .text-primary,
+h5 .text-primary,
+.fa.text-primary,
+.fab.text-primary,
+.far.text-primary {
+    color: #9f6624 !important;
+}
+
+/* Enlace activo y al pasar el ratón: el dorado sobre la barra malva daba
+   1.84:1. Blanco subrayado: 4.71:1 y se distingue sin depender del color. */
+.navbar-dark .navbar-nav .nav-link.active,
+.navbar-dark .navbar-nav .nav-link:hover {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+}
+
+/* Enlaces de texto sobre fondo claro (p. ej. Instagram en Contáctanos):
+   el dorado de la plantilla daba 2.24:1. */
+.container p a {
+    color: #9f6624;
+}
+
+/* Foco visible al navegar con teclado. */
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid #986576;
+    outline-offset: 2px;
+}
+
+/* Móvil: "Bienvenido a Sweet-Snoop" no cabía en una línea a 375 px
+   (unos 410 px de ancho con white-space: nowrap) y empujaba el botón del
+   menú fuera de la pantalla. */
+@media (max-width: 575.98px) {
+    .navbar-brand {
+        white-space: normal;
+        max-width: calc(100% - 70px);
+    }
+    .navbar-brand h1 {
+        font-size: 1.75rem;
+    }
+}
