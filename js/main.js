@@ -33,17 +33,19 @@
     });
     
 
-    // Date and time picker
-    $('.date').datetimepicker({
-        format: 'L'
-    });
-    $('.time').datetimepicker({
-        format: 'LT'
-    });
+    // Date and time picker (solo si la página carga Tempus Dominus)
+    if ($.fn.datetimepicker) {
+        $('.date').datetimepicker({
+            format: 'L'
+        });
+        $('.time').datetimepicker({
+            format: 'LT'
+        });
+    }
 
 
-    // Testimonials carousel
-    $(".testimonial-carousel").owlCarousel({
+    // Testimonials carousel (solo si la página carga Owl Carousel)
+    if ($.fn.owlCarousel) $(".testimonial-carousel").owlCarousel({
         autoplay: true,
         smartSpeed: 1500,
         margin: 30,
